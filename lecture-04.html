@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лекция 04 · Flexbox и Grid</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="particles" id="particles"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="index.html"><span class="brand-mark">04</span><span class="brand-text"><b>ЛЕКЦИЯ 04</b><span>Flexbox и Grid</span></span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню"><span></span></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#flex">Flexbox</a>
+      <a href="#playground">Песочница</a>
+      <a href="#grid">Grid</a>
+      <a href="#when">Когда что</a>
+      <a class="nav-cta" href="course.html">← К программе</a>
+    </nav>
+    <div class="progress-line" id="progressLine"></div>
+  </header>
+
+  <main>
+    <section class="lecture-hero">
+      <div class="wrap">
+        <a class="back-link" href="course.html">← Все лекции</a>
+        <span class="eyebrow">Лекция 04</span>
+        <h1>Современная <span class="grad-text">раскладка</span></h1>
+        <p class="lead">Flexbox — для одномерных раскладок (строка или столбец). Grid — для двумерных (строки и столбцы сразу). Вместе они закрывают 99% задач.</p>
+      </div>
+    </section>
+
+    <section id="flex">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">01 · Flexbox</span>
+          <h2>Одномерная раскладка</h2>
+        </div>
+        <div class="grid-2 reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+          <div class="card">
+            <h3 style="margin-bottom:12px">Контейнер</h3>
+            <div class="info-block"><b>display: flex</b> — включить флекс</div>
+            <div class="info-block"><b>flex-direction</b> — row / column</div>
+            <div class="info-block"><b>justify-content</b> — по главной оси</div>
+            <div class="info-block"><b>align-items</b> — по поперечной</div>
+            <div class="info-block"><b>gap</b> — отступ между элементами</div>
+            <div class="info-block"><b>flex-wrap</b> — перенос на новую строку</div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:12px">Элементы</h3>
+            <div class="info-block"><b>flex</b> — сокращение для grow/shrink/basis</div>
+            <div class="info-block"><b>flex-grow</b> — сколько свободного места забрать</div>
+            <div class="info-block"><b>flex-shrink</b> — сжиматься ли при нехватке</div>
+            <div class="info-block"><b>flex-basis</b> — базовый размер</div>
+            <div class="info-block"><b>align-self</b> — переопределить align для одного</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="playground">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">02 · Песочница</span>
+          <h2>Поиграй со свойствами</h2>
+          <p class="lead">Меняй свойства контейнера — смотри, как двигаются квадраты.</p>
+        </div>
+        <div class="flex-playground reveal">
+          <div class="flex-stage" id="flexStage">
+            <div class="flex-box">1</div>
+            <div class="flex-box">2</div>
+            <div class="flex-box">3</div>
+          </div>
+          <div class="flex-controls">
+            <div class="control">
+              <label for="flexDir">flex-direction</label>
+              <select id="flexDir">
+                <option value="row">row</option>
+                <option value="column">column</option>
+                <option value="row-reverse">row-reverse</option>
+                <option value="column-reverse">column-reverse</option>
+              </select>
+            </div>
+            <div class="control">
+              <label for="flexJustify">justify-content</label>
+              <select id="flexJustify">
+                <option value="flex-start">flex-start</option>
+                <option value="center">center</option>
+                <option value="flex-end">flex-end</option>
+                <option value="space-between">space-between</option>
+                <option value="space-around">space-around</option>
+                <option value="space-evenly">space-evenly</option>
+              </select>
+            </div>
+            <div class="control">
+              <label for="flexAlign">align-items</label>
+              <select id="flexAlign">
+                <option value="stretch">stretch</option>
+                <option value="flex-start">flex-start</option>
+                <option value="center">center</option>
+                <option value="flex-end">flex-end</option>
+              </select>
+            </div>
+            <div class="control">
+              <label for="flexWrap">flex-wrap</label>
+              <select id="flexWrap">
+                <option value="nowrap">nowrap</option>
+                <option value="wrap">wrap</option>
+                <option value="wrap-reverse">wrap-reverse</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="grid">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">03 · Grid</span>
+          <h2>Двумерная раскладка</h2>
+        </div>
+        <div class="card reveal">
+          <div class="code-panel">
+            <div class="code-head"><span>пример</span></div>
+            <pre style="color:var(--text)">.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 16px;
+}
+
+/* именованные области */
+.layout {
+  display: grid;
+  grid-template-areas:
+    "header header header"
+    "nav    main   aside"
+    "footer footer footer";
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="when">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">04 · Когда что</span>
+          <h2>Flex или Grid?</h2>
+        </div>
+        <div class="grid-2 reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+          <div class="card">
+            <span class="badge cyan">Flexbox</span>
+            <h3 style="margin:10px 0 6px">Одно направление</h3>
+            <p style="color:var(--muted);font-size:.9rem">Навигация, кнопки в ряд, выравнивание по центру, карточки в одну линию, футер с контактами.</p>
+          </div>
+          <div class="card">
+            <span class="badge mag">Grid</span>
+            <h3 style="margin:10px 0 6px">Два направления</h3>
+            <p style="color:var(--muted);font-size:.9rem">Галереи, сетки карточек, макеты страниц, дашборды, сложные раскладки с областями.</p>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+          <div class="lesson-footer" style="margin-top:40px">
+              <div style="color:var(--muted);font-size:.9rem">Прочитали лекцию? Отметьте это, чтобы открыть финальный тест.</div>
+              <button class="mark-read-btn" data-lecture="04" type="button">
+                  <span class="ico">○</span> Отметить как прочитанную
+              </button>
+          </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="lecture-nav">
+        <a href="lecture-03.html"><span>← Назад</span><b>03 · CSS</b></a>
+        <a href="lecture-05.html" class="next"><span>Следующая →</span><b>05 · JavaScript</b></a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div><p><b style="color:var(--text)">Лекция 04 · Flexbox и Grid</b></p><p style="margin-top:6px">Современная раскладка.</p></div>
+      <div class="footer-links"><a href="index.html">Главная</a><a href="course.html">Курс</a></div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js" defer></script>
+</body>
+</html>

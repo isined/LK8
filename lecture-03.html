@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лекция 03 · CSS: стили, селекторы, каскад</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="particles" id="particles"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="index.html"><span class="brand-mark">03</span><span class="brand-text"><b>ЛЕКЦИЯ 03</b><span>CSS</span></span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню"><span></span></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#basics">Основы</a>
+      <a href="#selectors">Селекторы</a>
+      <a href="#cascade">Каскад</a>
+      <a href="#specificity">Специфичность</a>
+      <a class="nav-cta" href="course.html">← К программе</a>
+    </nav>
+    <div class="progress-line" id="progressLine"></div>
+  </header>
+
+  <main>
+    <section class="lecture-hero">
+      <div class="wrap">
+        <a class="back-link" href="course.html">← Все лекции</a>
+        <span class="eyebrow">Лекция 03</span>
+        <h1><span class="grad-text">CSS</span>: как оживить структуру</h1>
+        <p class="lead">CSS отвечает за внешний вид: цвета, шрифты, отступы, раскладку. Разберём селекторы, каскад, специфичность и почему важно понимать, какое правило победит.</p>
+      </div>
+    </section>
+
+    <section id="basics">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">01 · Основы</span>
+          <h2>Из чего состоит правило</h2>
+        </div>
+        <div class="card reveal">
+          <div class="code-panel">
+            <div class="code-head"><span>style.css</span></div>
+            <pre style="color:var(--text)">селектор {
+  свойство: значение;
+  свойство: значение;
+}
+
+/* пример */
+.card {
+  background: #101a31;
+  border-radius: 16px;
+  padding: 24px;
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="selectors">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">02 · Селекторы</span>
+          <h2>Как выбирать элементы</h2>
+        </div>
+        <div class="card reveal">
+          <div class="code-panel">
+            <div class="code-head"><span>селекторы</span></div>
+            <pre style="color:var(--text)">h1         /* тег */
+.card      /* класс */
+#hero      /* id */
+.card p    /* потомок */
+.card > p  /* прямой потомок */
+.card, h1  /* группа */
+a:hover    /* псевдокласс */
+a::before  /* псевдоэлемент */
+[disabled] /* атрибут */</pre>
+          </div>
+          <div class="info-block" style="margin-top:16px"><b>Совет:</b> используй классы (`.card`), а не id (`#hero`) или теги для стилизации — так проще переиспользовать и не бороться со специфичностью.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cascade">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">03 · Каскад</span>
+          <h2>Почему одно правило побеждает другое</h2>
+          <p class="lead">Когда несколько правил применяются к элементу, браузер выбирает победителя по алгоритму: важность → специфичность → порядок в файле.</p>
+        </div>
+        <div class="grid-3 reveal">
+          <div class="card"><h3 style="margin-bottom:6px">1. !important</h3><p style="color:var(--muted);font-size:.9rem">Побеждает всё остальное. Используй крайне редко — почти всегда это признак проблем.</p></div>
+          <div class="card"><h3 style="margin-bottom:6px">2. Специфичность</h3><p style="color:var(--muted);font-size:.9rem">У кого «вес» больше — тот и победил. Считаем по формуле ниже.</p></div>
+          <div class="card"><h3 style="margin-bottom:6px">3. Порядок</h3><p style="color:var(--muted);font-size:.9rem">При равной специфичности побеждает правило, которое написано ниже в файле.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="specificity">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">04 · Специфичность</span>
+          <h2>Формула веса селектора</h2>
+        </div>
+        <div class="card reveal">
+          <div class="grid-3" style="margin-bottom:18px">
+            <div class="meta-box"><span>Inline-стиль</span><b>1000</b></div>
+            <div class="meta-box"><span>#id</span><b>100</b></div>
+            <div class="meta-box"><span>.class, :hover, [attr]</span><b>10</b></div>
+            <div class="meta-box"><span>тег</span><b>1</b></div>
+          </div>
+          <div class="code-panel">
+            <div class="code-head"><span>примеры</span></div>
+            <pre style="color:var(--text)">p                        →  1
+.card                    →  10
+.card p                  →  11
+#hero .card p            →  111
+#hero .card p:hover      →  121
+style="color: red"       →  1000</pre>
+          </div>
+          <div class="info-block" style="margin-top:16px"><b>Совет:</b> держи специфичность плоской. Селекторы на 1-2 класса — идеал. Если приходится использовать `!important` — скорее всего архитектура стилей поехала.</div>
+        </div>
+      </div>
+      <div class="wrap">
+          <div class="lesson-footer" style="margin-top:40px">
+              <div style="color:var(--muted);font-size:.9rem">Прочитали лекцию? Отметьте это, чтобы открыть финальный тест.</div>
+              <button class="mark-read-btn" data-lecture="03" type="button">
+                  <span class="ico">○</span> Отметить как прочитанную
+              </button>
+          </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="lecture-nav">
+        <a href="lecture-02.html"><span>← Назад</span><b>02 · HTML</b></a>
+        <a href="lecture-04.html" class="next"><span>Следующая →</span><b>04 · Flexbox и Grid</b></a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div><p><b style="color:var(--text)">Лекция 03 · CSS</b></p><p style="margin-top:6px">Селекторы, каскад, специфичность.</p></div>
+      <div class="footer-links"><a href="index.html">Главная</a><a href="course.html">Курс</a></div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js" defer></script>
+</body>
+</html>

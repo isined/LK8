@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лекция 01 · Введение в веб-разработку</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="particles" id="particles"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="index.html"><span class="brand-mark">01</span><span class="brand-text"><b>ЛЕКЦИЯ 01</b><span>Основы веба</span></span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню"><span></span></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#flow">Путь запроса</a>
+      <a href="#url">URL</a>
+      <a href="#http">HTTP</a>
+      <a class="nav-cta" href="course.html">← К программе</a>
+    </nav>
+    <div class="progress-line" id="progressLine"></div>
+  </header>
+
+  <main>
+    <section class="lecture-hero">
+      <div class="wrap">
+        <a class="back-link" href="course.html">← Все лекции</a>
+        <span class="eyebrow">Лекция 01 · Начало</span>
+        <h1>Как устроен <span class="grad-text">интернет</span></h1>
+        <p class="lead">Прежде чем писать код, разберёмся, что происходит, когда ты открываешь сайт: от ввода адреса до появления пикселей на экране.</p>
+      </div>
+    </section>
+
+    <section id="flow">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">01 · Путь запроса</span>
+          <h2>Симулятор браузера</h2>
+          <p class="lead">Введите адрес сайта и нажмите Enter (или кнопку). Посмотрите, как данные летят от клиента к серверу.</p>
+        </div>
+
+        <div class="reveal">
+          <div class="net-sim">
+            <!-- Браузер -->
+            <div class="net-node">
+              <h4>Клиент (Браузер)</h4>
+              <small>Твоё устройство</small>
+              <div class="net-input-wrap">
+                <input type="text" id="netUrl" value="my-site.netlify.app" placeholder="Введите адрес...">
+                <button id="netGo">Go</button>
+              </div>
+            </div>
+
+            <!-- Провод -->
+            <div class="net-wire">
+              <div class="net-packet" id="netPacket"></div>
+            </div>
+
+            <!-- Сервер -->
+            <div class="net-node server">
+              <h4>Сервер</h4>
+              <small>Хранит файлы сайта</small>
+              <div id="netServerStatus" style="font-family:var(--mono);font-size:.75rem;color:var(--dim);background:#060a14;padding:8px;border-radius:6px">
+                Ожидание запроса...
+              </div>
+            </div>
+          </div>
+
+          <!-- Лог -->
+          <div class="net-log" id="netLog">
+            <div style="color:var(--dim)">> Готов к подключению.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="url">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">02 · Анатомия URL</span>
+          <h2>Из чего состоит адрес</h2>
+        </div>
+        <div class="card reveal">
+          <div class="code-panel">
+            <div class="code-head"><span>https://my-site.netlify.app/projects/web.html?lang=ru#skills</span></div>
+            <pre style="color:var(--text)">протокол  https://
+домен     my-site.netlify.app
+  поддомен  my-site
+  домен     netlify
+  зона      .app
+путь      /projects/
+файл      web.html
+параметры ?lang=ru
+якорь     #skills</pre>
+          </div>
+          <div class="grid-3" style="margin-top:18px">
+            <div class="meta-box"><span>Клиент</span><b>Браузер: запрашивает и отображает</b></div>
+            <div class="meta-box"><span>Сервер</span><b>Хранит файлы и отдаёт их</b></div>
+            <div class="meta-box"><span>DNS</span><b>Переводит домен в IP-адрес</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="http">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">03 · HTTP</span>
+          <h2>Запрос и ответ</h2>
+        </div>
+        <div class="grid-2 reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+          <div class="card">
+            <h3 style="margin-bottom:12px">Запрос</h3>
+            <div class="info-block"><b>Метод</b> — что хотим сделать: GET, POST, PUT, DELETE</div>
+            <div class="info-block"><b>URL</b> — к какому ресурсу обращаемся</div>
+            <div class="info-block"><b>Заголовки</b> — метаданные (Content-Type, Accept)</div>
+            <div class="info-block"><b>Тело</b> — данные для POST/PUT</div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:12px">Ответ</h3>
+            <div class="info-block"><b>Код</b> — 200 OK, 404 Not Found, 500 Server Error</div>
+            <div class="info-block"><b>Заголовки</b> — Content-Type, Cache-Control</div>
+            <div class="info-block"><b>Тело</b> — HTML, JSON, файл или картинка</div>
+            <div class="info-block"><b>HTTPS</b> — HTTP + шифрование (сертификат)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+      <div class="wrap">
+          <div class="lesson-footer">
+              <div style="color:var(--muted);font-size:.9rem">Прочитали лекцию? Отметьте это, чтобы открыть финальный тест.</div>
+              <button class="mark-read-btn" data-lecture="01" type="button">
+                  <span class="ico">o</span> Отметить как прочитанную
+              </button>
+          </div>
+      </div>
+      <div class="lecture-nav">
+          <a href="course.html"><span>← Назад</span><b> к программе</b></a>
+          <a href="lecture-02.html" class="next"><span>Следующая →</span><b>02 · HTML</b></a>
+      </div>
+
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div><p><b style="color:var(--text)">Лекция 01 · Введение в веб-разработку</b></p><p style="margin-top:6px">Путь запроса, URL и HTTP.</p></div>
+      <div class="footer-links"><a href="index.html">Главная</a><a href="course.html">Курс</a></div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js" defer></script>
+</body>
+</html>

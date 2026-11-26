@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лекция 02 · HTML: структура и семантика</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="particles" id="particles"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="index.html"><span class="brand-mark">02</span><span class="brand-text"><b>ЛЕКЦИЯ 02</b><span>HTML</span></span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню"><span></span></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#structure">Структура</a>
+      <a href="#tags">Теги</a>
+      <a href="#semantics">Семантика</a>
+      <a href="#a11y">Доступность</a>
+      <a class="nav-cta" href="course.html">← К программе</a>
+    </nav>
+    <div class="progress-line" id="progressLine"></div>
+  </header>
+
+  <main>
+    <section class="lecture-hero">
+      <div class="wrap">
+        <a class="back-link" href="course.html">← Все лекции</a>
+        <span class="eyebrow">Лекция 02</span>
+        <h1><span class="grad-text">HTML</span>: структура и семантика</h1>
+        <p class="lead">HTML — это скелет страницы. Он говорит браузеру, что является заголовком, абзацем, кнопкой или ссылкой. Изучим базовые теги, структуру документа и что такое семантика.</p>
+      </div>
+    </section>
+
+    <section id="structure">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">01 · Скелет страницы</span>
+          <h2>Минимальный HTML-документ</h2>
+        </div>
+        <div class="card reveal">
+          <div class="code-panel">
+            <div class="code-head"><span>index.html</span></div>
+            <pre style="color:var(--text)">&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Моя страница&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Привет, мир&lt;/h1&gt;
+  &lt;p&gt;Это моя первая страница.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tags">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">02 · Теги</span>
+          <h2>Справочник: нажми на тег</h2>
+          <p class="lead">Основные теги, которые используются постоянно.</p>
+        </div>
+        <div class="reveal">
+          <div class="tag-item"><div class="tag-head"><code>&lt;h1&gt;…&lt;h6&gt;</code><span>Заголовки</span></div><div class="tag-body"><p>Заголовки шести уровней. <code>&lt;h1&gt;</code> — самый важный (обычно один на страницу), <code>&lt;h6&gt;</code> — наименее важный. Помогают и структуре, и SEO, и доступности.</p></div></div>
+          <div class="tag-item"><div class="tag-head"><code>&lt;p&gt;</code><span>Абзац</span></div><div class="tag-body"><p>Абзац текста. Браузеры добавляют отступы сверху и снизу автоматически.</p></div></div>
+          <div class="tag-item"><div class="tag-head"><code>&lt;a href&gt;</code><span>Ссылка</span></div><div class="tag-body"><p>Гиперссылка. Атрибут <code>href</code> указывает, куда ведёт ссылка. Может быть внешним URL, относительным путём или якорем <code>#section</code>.</p></div></div>
+          <div class="tag-item"><div class="tag-head"><code>&lt;img src alt&gt;</code><span>Изображение</span></div><div class="tag-body"><p>Картинка. <code>src</code> — путь к файлу, <code>alt</code> — текстовое описание для доступности и случаев, когда картинка не загрузилась.</p></div></div>
+          <div class="tag-item"><div class="tag-head"><code>&lt;ul&gt; / &lt;ol&gt;</code><span>Списки</span></div><div class="tag-body"><p><code>&lt;ul&gt;</code> — маркированный список, <code>&lt;ol&gt;</code> — нумерованный. Внутри — <code>&lt;li&gt;</code> элементы.</p></div></div>
+          <div class="tag-item"><div class="tag-head"><code>&lt;button&gt;</code><span>Кнопка</span></div><div class="tag-body"><p>Интерактивный элемент для действий. Лучше использовать <code>&lt;button&gt;</code>, а не <code>&lt;div onclick&gt;</code> — так работает клавиатурная навигация и скринридеры.</p></div></div>
+          <div class="tag-item"><div class="tag-head"><code>&lt;form&gt;</code><span>Форма</span></div><div class="tag-body"><p>Обёртка для полей ввода. Внутри: <code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;button type="submit"&gt;</code>.</p></div></div>
+          <div class="tag-item"><div class="tag-head"><code>&lt;div&gt; / &lt;span&gt;</code><span>Контейнеры</span></div><div class="tag-body"><p>Универсальные контейнеры без семантики. <code>&lt;div&gt;</code> — блочный, <code>&lt;span&gt;</code> — строчный. Используй их, когда не подходит семантический тег.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="semantics">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">03 · Семантика</span>
+          <h2>Теги со смыслом</h2>
+          <p class="lead">Семантические теги описывают назначение блока — это помогает и поисковикам, и скринридерам, и разработчикам, которые читают код.</p>
+        </div>
+        <div class="grid-3 reveal">
+          <div class="card"><h3 style="margin-bottom:6px"><code>&lt;header&gt;</code></h3><p style="color:var(--muted);font-size:.9rem">Шапка страницы или раздела — логотип, навигация, заголовок.</p></div>
+          <div class="card"><h3 style="margin-bottom:6px"><code>&lt;nav&gt;</code></h3><p style="color:var(--muted);font-size:.9rem">Навигация. Содержит группу ссылок для перемещения по сайту.</p></div>
+          <div class="card"><h3 style="margin-bottom:6px"><code>&lt;main&gt;</code></h3><p style="color:var(--muted);font-size:.9rem">Основное содержимое. Один на страницу.</p></div>
+          <div class="card"><h3 style="margin-bottom:6px"><code>&lt;article&gt;</code></h3><p style="color:var(--muted);font-size:.9rem">Самостоятельный блок — пост, статья, карточка товара.</p></div>
+          <div class="card"><h3 style="margin-bottom:6px"><code>&lt;section&gt;</code></h3><p style="color:var(--muted);font-size:.9rem">Тематический раздел. Обычно со своим заголовком.</p></div>
+          <div class="card"><h3 style="margin-bottom:6px"><code>&lt;footer&gt;</code></h3><p style="color:var(--muted);font-size:.9rem">Подвал страницы или раздела — копирайт, контакты, ссылки.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="a11y">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">04 · Доступность</span>
+          <h2>Чтобы сайтом могли пользоваться все</h2>
+        </div>
+        <div class="grid-2 reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+          <div class="card">
+            <h3 style="margin-bottom:12px">alt — для картинок</h3>
+            <div class="code-panel"><div class="code-head"><span>alt</span></div><pre style="color:var(--text)">&lt;img src="cat.jpg" alt="Рыжий кот на подоконнике"&gt;
+&lt;img src="decor.svg" alt=""&gt; &lt;!-- декоративное --&gt;</pre></div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:12px">aria — для сложных виджетов</h3>
+            <div class="code-panel"><div class="code-head"><span>aria</span></div><pre style="color:var(--text)">&lt;button aria-label="Закрыть"&gt;×&lt;/button&gt;
+&lt;div aria-live="polite"&gt;Сообщение&lt;/div&gt;</pre></div>
+          </div>
+        </div>
+
+        <!-- Футер лекции (вставлен ровно перед закрытием .wrap) -->
+        <div class="lesson-footer">
+          <div style="color:var(--muted);font-size:.9rem">Прочитали лекцию? Отметьте это, чтобы открыть финальный тест.</div>
+          <button class="mark-read-btn" data-lecture="02" type="button">
+            <span class="ico">○</span> Отметить как прочитанную
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="lecture-nav">
+        <a href="lecture-01.html"><span>← Назад</span><b>01 · Веб-разработка</b></a>
+        <a href="lecture-03.html" class="next"><span>Следующая →</span><b>03 · CSS</b></a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div><p><b style="color:var(--text)">Лекция 02 · HTML</b></p><p style="margin-top:6px">Структура документа, теги, семантика и доступность.</p></div>
+      <div class="footer-links"><a href="index.html">Главная</a><a href="course.html">Курс</a></div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js" defer></script>
+</body>
+</html>

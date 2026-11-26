@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Профессия фронтенд-разработчика: роли, карьерная лестница, фреймворки, портфолио и план развития.">
+  <title>Лекция 08 · Профессия фронтенд-разработчика</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">08</span>
+      <span class="brand-text"><b>ЛЕКЦИЯ 08</b><span>Профессия</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню"><span></span></button>
+    <nav class="nav-links" id="navLinks" aria-label="Разделы">
+      <a href="#levels">Уровни</a>
+      <a href="#roles">Роли</a>
+      <a href="#frameworks">Фреймворки</a>
+      <a href="#portfolio">Портфолио</a>
+      <a href="#quiz">Какая роль</a>
+      <a href="#plan">План</a>
+      <a class="nav-cta" href="course.html">← К программе</a>
+    </nav>
+    <div class="progress-line" id="progressLine"></div>
+  </header>
+
+  <main>
+    <section class="lecture-hero" id="hero">
+      <div class="wrap">
+        <a class="back-link" href="course.html">← Все лекции</a>
+        <span class="eyebrow">Лекция 08 · Финальный модуль</span>
+        <h1>Профессия <span class="grad-text">фронтенд-разработчика</span></h1>
+        <p class="lead">Ты уже знаешь основы: интернет, HTML, CSS, JavaScript, работу с API. Теперь — что со всем этим делать дальше. Разберём, кем можно стать, как растёт карьера, что положить в портфолио и как пройти путь до оффера.</p>
+        <div class="course-meta" style="margin-top:22px">
+          <div class="stat"><b>6</b><span>направлений</span></div>
+          <div class="stat"><b>4</b><span>ступени роста</span></div>
+          <div class="stat"><b>90</b><span>дней до портфолио</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Уровни -->
+    <section id="levels">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">01 · Карьерная лестница</span>
+          <h2>Junior → Middle → Senior → Lead</h2>
+          <p class="lead">Уровни отличаются не годами, а степенью самостоятельности и влиянием на продукт. Нажми на ступень, чтобы раскрыть детали.</p>
+        </div>
+        <div class="timeline reveal">
+          <div class="timeline-item">
+            <h3>Junior</h3>
+            <small>Учится и делает</small>
+            <div class="timeline-detail">
+              <p>Выполняет задачи по чёткому ТЗ, задаёт вопросы, учится на код-ревью. Ожидается база HTML/CSS/JS и Git.</p>
+              <ul><li>HTML/CSS</li><li>JavaScript</li><li>Git</li><li>Работа по ТЗ</li></ul>
+              <p style="margin-top:12px"><b style="color:var(--cyan)">Доход: 50–90 тыс. ₽</b></p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <h3>Middle</h3>
+            <small>Делает сам</small>
+            <div class="timeline-detail">
+              <p>Самостоятельно решает задачи средней сложности, видит edge cases, читает чужой код. Знает фреймворк и умеет работать с API.</p>
+              <ul><li>React / Vue</li><li>TypeScript</li><li>Тесты</li><li>API</li><li>Оптимизация</li></ul>
+              <p style="margin-top:12px"><b style="color:var(--cyan)">Доход: 100–180 тыс. ₽</b></p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <h3>Senior</h3>
+            <small>Отвечает за результат</small>
+            <div class="timeline-detail">
+              <p>Проектирует решения, влияет на архитектуру, менторит, снижает риски. Отвечает не за код, а за результат.</p>
+              <ul><li>Архитектура</li><li>Производительность</li><li>Менторство</li><li>Code Review</li></ul>
+              <p style="margin-top:12px"><b style="color:var(--cyan)">Доход: 190–300 тыс. ₽</b></p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <h3>Lead</h3>
+            <small>Ведёт команду</small>
+            <div class="timeline-detail">
+              <p>Отвечает за команду, техническую стратегию, найм и взаимодействие с продуктом и бизнесом.</p>
+              <ul><li>Лидерство</li><li>Планирование</li><li>Системный дизайн</li><li>Найм</li></ul>
+              <p style="margin-top:12px"><b style="color:var(--cyan)">Доход: от 300 тыс. ₽</b></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Роли -->
+    <section id="roles">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">02 · Направления</span>
+          <h2>6 ролей с одной базой</h2>
+          <p class="lead">Фронтенд — не одна должность, а семейство ролей. Нажми на карточку, чтобы увидеть подробности.</p>
+        </div>
+        <div class="role-grid reveal">
+          <article class="role-card">
+            <span class="role-ico">🎨</span>
+            <h3>Верстальщик / UI Developer</h3>
+            <p>HTML, CSS, адаптивность</p>
+            <div class="role-expand">
+              <p class="role-detail">Превращает макеты в пиксель-в-пиксель интерфейсы. Отвечает за адаптивность, семантику, доступность и кроссбраузерность. Хороший вход в профессию.</p>
+              <div class="role-meta"><span>HTML5</span><span>CSS3</span><span>Flex/Grid</span><span>A11y</span></div>
+              <p style="margin-top:10px;font-size:.8rem;color:var(--muted)">Порог: Junior · от 40 тыс. ₽</p>
+            </div>
+          </article>
+          <article class="role-card">
+            <span class="role-ico">⚛️</span>
+            <h3>Frontend-разработчик</h3>
+            <p>JS, React, API</p>
+            <div class="role-expand">
+              <p class="role-detail">Собирает интерактивные интерфейсы, работает с API, состоянием и компонентами. Самая массовая роль на рынке.</p>
+              <div class="role-meta"><span>JavaScript</span><span>React</span><span>TypeScript</span><span>REST</span></div>
+              <p style="margin-top:10px;font-size:.8rem;color:var(--muted)">Порог: Junior+ · от 60 тыс. ₽</p>
+            </div>
+          </article>
+          <article class="role-card">
+            <span class="role-ico">🔗</span>
+            <h3>Fullstack-разработчик</h3>
+            <p>Frontend + Backend</p>
+            <div class="role-expand">
+              <p class="role-detail">Закрывает весь путь данных: от кнопки до базы. Ценится в стартапах и небольших командах.</p>
+              <div class="role-meta"><span>JS/TS</span><span>React</span><span>Node.js</span><span>SQL</span></div>
+              <p style="margin-top:10px;font-size:.8rem;color:var(--muted)">Порог: Middle · от 90 тыс. ₽</p>
+            </div>
+          </article>
+          <article class="role-card">
+            <span class="role-ico">📱</span>
+            <h3>Мобильный разработчик</h3>
+            <p>React Native, PWA</p>
+            <div class="role-expand">
+              <p class="role-detail">Переносит веб-навыки в мобильные приложения и прогрессивные веб-приложения.</p>
+              <div class="role-meta"><span>React Native</span><span>PWA</span><span>WebView</span></div>
+              <p style="margin-top:10px;font-size:.8rem;color:var(--muted)">Порог: Middle · от 80 тыс. ₽</p>
+            </div>
+          </article>
+          <article class="role-card">
+            <span class="role-ico">🧪</span>
+            <h3>QA Automation</h3>
+            <p>Playwright, Cypress</p>
+            <div class="role-expand">
+              <p class="role-detail">Автоматизирует проверки интерфейса, пишет e2e-тесты, следит за стабильностью релизов.</p>
+              <div class="role-meta"><span>Playwright</span><span>Cypress</span><span>Jest</span><span>CI/CD</span></div>
+              <p style="margin-top:10px;font-size:.8rem;color:var(--muted)">Порог: Junior+ · от 55 тыс. ₽</p>
+            </div>
+          </article>
+          <article class="role-card">
+            <span class="role-ico">🧭</span>
+            <h3>Tech Lead / Архитектор</h3>
+            <p>Команда и стратегия</p>
+            <div class="role-expand">
+              <p class="role-detail">Отвечает за техническую стратегию, качество кода, менторство и связь с продуктом.</p>
+              <div class="role-meta"><span>Архитектура</span><span>Менторство</span><span>Системный дизайн</span></div>
+              <p style="margin-top:10px;font-size:.8rem;color:var(--muted)">Порог: Senior+ · от 180 тыс. ₽</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Фреймворки -->
+    <section id="frameworks">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">03 · Что учить</span>
+          <h2>Фреймворки — это инструмент, не цель</h2>
+          <p class="lead">Фреймворки приходят и уходят. Изучив один, легко перейти на другой. Главное — понимать JavaScript и компонентный подход.</p>
+        </div>
+        <div class="fw-cards reveal">
+          <div class="fw-card">
+            <h3>React <span class="fw-badge pop">Популярный</span></h3>
+            <p>Самый массовый фреймворк. Огромная экосистема, много вакансий. Лучший старт для карьеры фронтендера.</p>
+            <div class="fw-tags"><span class="tag">JSX</span><span class="tag">Хуки</span><span class="tag">Next.js</span></div>
+          </div>
+          <div class="fw-card">
+            <h3>Vue <span class="fw-badge up">Дружелюбный</span></h3>
+            <p>Проще в изучении. Отлично подходит для небольших проектов и как второй фреймворк после React.</p>
+            <div class="fw-tags"><span class="tag">SFC</span><span class="tag">Реактивность</span><span class="tag">Nuxt</span></div>
+          </div>
+          <div class="fw-card">
+            <h3>Svelte <span class="fw-badge niche">Нишевый</span></h3>
+            <p>Компилятор вместо рантайма. Быстрые приложения «из коробки». Меньше вакансий, но интересная архитектура.</p>
+            <div class="fw-tags"><span class="tag">Компилятор</span><span class="tag">SvelteKit</span></div>
+          </div>
+          <div class="fw-card">
+            <h3>Без фреймворка <span class="fw-badge up">Важно</span></h3>
+            <p>Vanilla JS, DOM API — база под всеми фреймворками. Понимание чистого JS = свобода на любом инструменте.</p>
+            <div class="fw-tags"><span class="tag">DOM</span><span class="tag">ES6+</span><span class="tag">Fetch</span></div>
+          </div>
+        </div>
+        <div class="info-block reveal" style="margin-top:20px">
+          <b>Совет:</b> не учи все фреймворки сразу. Освой <b>один</b> (лучше React — больше вакансий), сделай 2–3 проекта, а потом при желании легко перейдёшь на Vue/Svelte.
+        </div>
+      </div>
+    </section>
+
+    <!-- Портфолио -->
+    <section id="portfolio">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">04 · Портфолио</span>
+          <h2>Не количество, а качество решений</h2>
+          <p class="lead">Работодателю важно увидеть, как ты думаешь: структура кода, доступность, обработка ошибок, живое демо, понятный README.</p>
+        </div>
+        <div class="portfolio-grid">
+          <div class="idea-box reveal">
+            <span class="badge lime">Генератор идей</span>
+            <h3 id="ideaTitle">Дашборд привычек с фильтрами</h3>
+            <p id="ideaDesc"></p>
+            <div class="idea-stack" id="ideaStack"></div>
+            <button class="btn btn-primary" id="newIdea" type="button">Новая идея <span aria-hidden="true">↻</span></button>
+          </div>
+          <div class="card reveal">
+            <h3 style="margin-bottom:16px">Чек-лист сильного проекта</h3>
+            <div class="checklist" id="portfolioChecklist"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Какая роль -->
+    <section id="quiz">
+      <div class="wrap">
+        <div class="section-head reveal" style="text-align:center">
+          <span class="eyebrow" style="justify-content:center">05 · Профориентация</span>
+          <h2>Какая роль тебе подойдёт?</h2>
+          <p class="lead" style="margin-left:auto;margin-right:auto">Три коротких вопроса — и ты узнаешь, с какого направления во фронтенде логичнее начать.</p>
+        </div>
+        <div class="card reveal rq-shell" id="rqShell">
+          <div class="rq-progress"><i id="rqProgress"></i></div>
+          <div id="rqContent"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- План -->
+    <section id="plan">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">06 · План развития</span>
+          <h2>90 дней до уверенного Junior</h2>
+          <p class="lead">Реалистичный маршрут: углубить JavaScript, освоить сборку и фреймворк, собрать портфолио и подготовиться к собеседованиям.</p>
+        </div>
+        <div class="plan-grid reveal" id="planGrid"></div>
+        <div class="card plan-summary reveal">
+          <div>
+            <h3>Общий прогресс</h3>
+            <p style="color:var(--muted);font-size:.88rem;margin-top:4px">Пройдено <span id="planDone">0</span> из <span id="planTotal">0</span> задач</p>
+            <div class="plan-bar"><i id="planBar"></i></div>
+          </div>
+          <div style="text-align:right">
+            <div class="plan-pct" id="planPct">0%</div>
+            <div class="plan-actions" style="margin-top:12px;justify-content:flex-end">
+              <button class="mini-btn" id="planReset" type="button">Сбросить</button>
+              <button class="mini-btn accent" id="planExport" type="button">Скачать план</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+          <div class="lesson-footer" style="margin-top:40px">
+              <div style="color:var(--muted);font-size:.9rem">Прочитали лекцию? Отметьте это, чтобы открыть финальный тест.</div>
+              <button class="mark-read-btn" data-lecture="08" type="button">
+                  <span class="ico">○</span> Отметить как прочитанную
+              </button>
+          </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="lecture-nav">
+        <a href="lecture-07.html">
+          <span>← Предыдущая</span><b>07 · Fetch и API</b>
+        </a>
+        <a href="course.html" class="next">
+          <span>К программе →</span><b>Все лекции</b>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <p><b style="color:var(--text)">Лекция 08 · Профессия фронтенд-разработчика</b></p>
+        <p style="margin-top:6px">Роли, карьерная лестница, фреймворки, портфолио, профориентационный тест и план на 90 дней.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Главная</a>
+        <a href="course.html">Курс</a>
+        <a href="#hero">Наверх</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Прокрутить наверх">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js" defer></script>
+</body>
+</html>

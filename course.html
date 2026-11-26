@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Программа интерактивного курса по фронтенд-разработке: 8 лекций от устройства интернета до карьеры.">
+  <title>Программа курса · Frontend Course</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="Frontend Course, на главную">
+      <span class="brand-mark">FC</span>
+      <span class="brand-text"><b>FRONTEND COURSE</b><span>Программа</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню">
+      <span></span>
+    </button>
+    <nav class="nav-links" id="navLinks" aria-label="Навигация">
+      <a href="index.html">Главная</a>
+      <a href="lecture-08.html">Лекция 08</a>
+      <a class="nav-cta" href="index.html">← На главную</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="course-hero">
+      <div class="wrap">
+        <a class="back-link" href="index.html">← На главную</a>
+        <span class="eyebrow">Программа курса</span>
+        <h1>8 лекций: от «что такое <span class="grad-text">интернет</span>» до <span class="grad-text">портфолио</span></h1>
+        <p class="lead">Каждая лекция — интерактивная страница. Доступные отмечены значком «Доступна». Остальные появятся по мере наполнения курса.</p>
+        <div class="course-meta">
+          <div class="stat"><b id="courseTotal">8</b><span>всего лекций</span></div>
+          <div class="stat"><b id="courseAvailable">1</b><span>уже доступно</span></div>
+          <div class="stat"><b id="courseSoon">7</b><span>скоро</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="lecture-list" id="lectureList"></div>
+      </div>
+    </section>
+        <section id="final-test">
+      <div class="wrap">
+        <div class="section-head reveal" style="text-align:center">
+          <span class="eyebrow" style="justify-content:center">Финальный экзамен</span>
+          <h2>Проверьте всё, что узнали</h2>
+          <p class="lead" style="margin-left:auto;margin-right:auto">24 вопроса по всем 8 лекциям. Тест откроется, когда вы отметите все лекции как прочитанные.</p>
+        </div>
+        <div class="card reveal" id="finalTestShell">
+          <!-- Сюда JS вставит либо замок, либо сам тест -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <p><b style="color:var(--text)">Frontend Course</b></p>
+        <p style="margin-top:6px">Интерактивный курс по фронтенд-разработке: теория, практика, карьера.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Главная</a>
+        <a href="course.html">Курс</a>
+        <a href="lecture-08.html">Лекция 08</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Прокрутить наверх">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>

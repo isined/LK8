@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лекция 06 · JavaScript: DOM и события</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="particles" id="particles"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="index.html"><span class="brand-mark">06</span><span class="brand-text"><b>ЛЕКЦИЯ 06</b><span>DOM и события</span></span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню"><span></span></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#dom">DOM</a>
+      <a href="#select">Поиск</a>
+      <a href="#modify">Изменения</a>
+      <a href="#events">События</a>
+      <a href="#demo">Демо</a>
+      <a class="nav-cta" href="course.html">← К программе</a>
+    </nav>
+    <div class="progress-line" id="progressLine"></div>
+  </header>
+
+  <main>
+    <section class="lecture-hero">
+      <div class="wrap">
+        <a class="back-link" href="course.html">← Все лекции</a>
+        <span class="eyebrow">Лекция 06</span>
+        <h1><span class="grad-text">DOM</span> и события</h1>
+        <p class="lead">DOM — представление HTML в виде дерева объектов. JavaScript может его читать и менять. События позволяют реагировать на действия пользователя.</p>
+      </div>
+    </section>
+
+    <section id="dom">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">01 · Что такое DOM</span>
+          <h2>Дерево элементов</h2>
+        </div>
+        <div class="card reveal">
+          <div class="code-panel">
+            <div class="code-head"><span>HTML → DOM</span></div>
+            <pre style="color:var(--text)">&lt;body&gt;
+  &lt;header&gt;...&lt;/header&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Привет&lt;/h1&gt;
+    &lt;p&gt;Мир&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+
+document
+├── html
+│   ├── head
+│   └── body
+│       ├── header
+│       └── main
+│           ├── h1
+│           └── p</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="select">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">02 · Поиск элементов</span>
+          <h2>querySelector и другие</h2>
+        </div>
+        <div class="card reveal">
+          <div class="code-panel">
+            <div class="code-head"><span>select.js</span></div>
+            <pre style="color:var(--text)">document.querySelector(".card");          // первый
+document.querySelectorAll(".card");       // все (NodeList)
+document.getElementById("hero");          // по id
+document.querySelectorAll("a[href^='#']"); // CSS-селекторы работают</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="modify">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">03 · Изменение DOM</span>
+          <h2>Текст, стили, классы</h2>
+        </div>
+        <div class="card reveal">
+          <div class="code-panel">
+            <div class="code-head"><span>modify.js</span></div>
+            <pre style="color:var(--text)">const el = document.querySelector(".card");
+
+el.textContent = "Новый текст";          // текст
+el.innerHTML = "&lt;b&gt;Жирный&lt;/b&gt;";          // HTML (осторожно!)
+el.style.color = "red";                  // inline-стиль
+el.classList.add("active");              // добавить класс
+el.classList.toggle("active");           // переключить
+el.setAttribute("data-id", "42");        // атрибут</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="events">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">04 · События</span>
+          <h2>Реагируем на действия</h2>
+        </div>
+        <div class="card reveal">
+          <div class="code-panel">
+            <div class="code-head"><span>events.js</span></div>
+            <pre style="color:var(--text)">const btn = document.querySelector("button");
+
+btn.addEventListener("click", (event) => {
+  console.log("Клик!", event.target);
+});
+
+// Частые события:
+// click, input, change, submit, keydown, scroll, focus, blur
+
+// Делегирование — один обработчик на родителя
+document.querySelector(".list").addEventListener("click", (e) => {
+  if (e.target.matches(".list-item")) {
+    console.log("Клик по элементу:", e.target.textContent);
+  }
+});</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">05 · Демо</span>
+          <h2>Клики в реальном времени</h2>
+          <p class="lead">Нажми на кнопку — увидишь, как растёт счётчик и появляется событие в логе.</p>
+        </div>
+        <div class="click-demo-wrap reveal">
+          <div class="click-stage">
+            <button id="clickDemo" type="button">Нажми меня</button>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:12px">Кликов: <span id="clickCount" style="color:var(--cyan)">0</span></h3>
+            <div class="click-log" id="clickLog"></div>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+          <div class="lesson-footer" style="margin-top:40px">
+              <div style="color:var(--muted);font-size:.9rem">Прочитали лекцию? Отметьте это, чтобы открыть финальный тест.</div>
+              <button class="mark-read-btn" data-lecture="06" type="button">
+                  <span class="ico">○</span> Отметить как прочитанную
+              </button>
+          </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="lecture-nav">
+        <a href="lecture-05.html"><span>← Назад</span><b>05 · JavaScript</b></a>
+        <a href="lecture-07.html" class="next"><span>Следующая →</span><b>07 · Fetch и API</b></a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div><p><b style="color:var(--text)">Лекция 06 · DOM и события</b></p><p style="margin-top:6px">Работа со страницей из JavaScript.</p></div>
+      <div class="footer-links"><a href="index.html">Главная</a><a href="course.html">Курс</a></div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js" defer></script>
+</body>
+</html>

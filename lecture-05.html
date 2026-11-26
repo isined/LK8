@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лекция 05 · JavaScript: основы языка</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="particles" id="particles"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="index.html"><span class="brand-mark">05</span><span class="brand-text"><b>ЛЕКЦИЯ 05</b><span>JavaScript</span></span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню"><span></span></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#variables">Переменные</a>
+      <a href="#types">Типы</a>
+      <a href="#functions">Функции</a>
+      <a href="#arrays">Массивы</a>
+      <a href="#objects">Объекты</a>
+      <a class="nav-cta" href="course.html">← К программе</a>
+    </nav>
+    <div class="progress-line" id="progressLine"></div>
+  </header>
+
+  <main>
+    <section class="lecture-hero">
+      <div class="wrap">
+        <a class="back-link" href="course.html">← Все лекции</a>
+        <span class="eyebrow">Лекция 05</span>
+        <h1>JavaScript: <span class="grad-text">основы языка</span></h1>
+        <p class="lead">JavaScript делает страницу живой. Разберём переменные, типы данных, функции, массивы и объекты — тот минимум, без которого не обойтись.</p>
+      </div>
+    </section>
+
+    <section id="variables">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">01 · Переменные</span>
+          <h2>let, const и var</h2>
+        </div>
+        <div class="card reveal">
+          <div class="code-panel">
+            <div class="code-head"><span>variables.js</span></div>
+            <pre style="color:var(--text)">const name = "Ардан";      // нельзя переприсвоить
+let age = 17;              // можно менять
+age = 18;                  // ок
+
+// var — устаревший, не используем
+// const — по умолчанию, let — когда нужно менять</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="types">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">02 · Типы данных</span>
+          <h2>Что хранится в переменной</h2>
+          <p class="lead">Нажми на тип, чтобы увидеть пример.</p>
+        </div>
+        <div class="card reveal">
+          <div class="tabs" id="typeTabs" role="tablist"></div>
+          <div id="typeDetail" style="margin-top:18px"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="functions">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">03 · Функции</span>
+          <h2>Три способа объявить</h2>
+        </div>
+        <div class="card reveal">
+          <div class="code-panel">
+            <div class="code-head"><span>functions.js</span></div>
+            <pre style="color:var(--text)">// обычная функция
+function greet(name) {
+  return "Привет, " + name;
+}
+
+// функциональное выражение
+const greet2 = function(name) {
+  return "Привет, " + name;
+};
+
+// стрелочная функция (современный стиль)
+const greet3 = (name) => "Привет, " + name;
+
+// вызов
+greet("Ардан"); // "Привет, Ардан"</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="arrays">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">04 · Массивы</span>
+          <h2>Методы, которые пригодятся</h2>
+        </div>
+        <div class="card reveal">
+          <div class="code-panel">
+            <div class="code-head"><span>arrays.js</span></div>
+            <pre style="color:var(--text)">const list = [10, 20, 30];
+
+list.length;                  // 3
+list.push(40);                // [10, 20, 30, 40]
+list.map(x => x * 2);         // [20, 40, 60, 80]
+list.filter(x => x > 15);     // [20, 30, 40]
+list.find(x => x === 20);     // 20
+list.reduce((a, b) => a + b); // 100</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="objects">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">05 · Объекты</span>
+          <h2>Ключ-значение</h2>
+        </div>
+        <div class="card reveal">
+          <div class="code-panel">
+            <div class="code-head"><span>objects.js</span></div>
+            <pre style="color:var(--text)">const user = {
+  name: "Ардан",
+  age: 17,
+  skills: ["HTML", "CSS", "JS"]
+};
+
+user.name;              // "Ардан"
+user["age"];            // 17
+user.city = "Москва";   // добавили поле
+delete user.age;        // удалили поле
+
+// деструктуризация
+const { name, skills } = user;
+console.log(name);      // "Ардан"</pre>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+          <div class="lesson-footer" style="margin-top:40px">
+              <div style="color:var(--muted);font-size:.9rem">Прочитали лекцию? Отметьте это, чтобы открыть финальный тест.</div>
+              <button class="mark-read-btn" data-lecture="05" type="button">
+                  <span class="ico">○</span> Отметить как прочитанную
+              </button>
+          </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="lecture-nav">
+        <a href="lecture-04.html"><span>← Назад</span><b>04 · Flexbox и Grid</b></a>
+        <a href="lecture-06.html" class="next"><span>Следующая →</span><b>06 · DOM и события</b></a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div><p><b style="color:var(--text)">Лекция 05 · JavaScript</b></p><p style="margin-top:6px">Переменные, типы, функции, массивы и объекты.</p></div>
+      <div class="footer-links"><a href="index.html">Главная</a><a href="course.html">Курс</a></div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js" defer></script>
+</body>
+</html>
